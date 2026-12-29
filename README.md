@@ -123,6 +123,31 @@ review is represented.
 - Extend COG validation with independent byte-range and overview-layout checks; see [cog-cookbook](https://github.com/ZQM-Computing/cog-cookbook) for deeper COG patterns
 - ogr2ogr spatial filtering (`-spat`, `-clipsrc`) walkthrough
 
+## Data provenance and licensing
+
+The runnable shell examples generate synthetic inputs and write outputs beneath each example's `output/` directory. The Python-binding example has a separate environment requirement. Synthetic outputs validate documented processing paths, not real-world positional accuracy, source licensing, or suitability for a particular project. Repository code is MIT-licensed; GDAL, its drivers, Python bindings, and user-supplied data retain their own licenses and terms.
+
+## Coordinate reference systems and spatial semantics
+
+Reprojection and coordinate-system behavior are central to these examples. Confirm the source and target CRS, axis order, units, and transformation grids before running a workflow; do not treat a successful command as proof that the chosen CRS is appropriate. Raster NoData and resolution semantics also require review against the input dataset. The examples do not establish survey accuracy or legal boundary meaning.
+
+## Performance and operational limits
+
+The integration suite runs the eight GDAL/OGR shell examples in isolated temporary directories and checks representative output structure. It does not establish performance on large production rasters/vectors, every driver, every GDAL build, or every operating system. The Python-binding example remains environment-dependent. Runtime and memory depend on source size, driver, compression, CRS operation, and hardware.
+
+## Security
+
+Run conversion tools only on trusted inputs and inspect commands before execution. Treat archives, remote sources, file paths, and generated outputs as untrusted; use isolated working directories and avoid overwriting source data. Do not commit credentials, private datasets, or sensitive infrastructure information. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
+
+## Relationships
+
+- **Pattern references:** [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), and [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) cover adjacent workflows; they are independently maintained.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index, not a runtime dependency.
+
+## Maintenance
+
+Maintained by ZQM Computing. The documented GDAL CLI prerequisite is version 3.6 or newer; Python bindings must match the installed GDAL runtime. Current workflow runs are the source of truth for the exact commit and runner environment. Recheck driver behavior and CRS transformations when upgrading GDAL.
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/ZQM-Computing/gdal-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
