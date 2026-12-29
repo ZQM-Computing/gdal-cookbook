@@ -12,9 +12,14 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/gdal-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/gdal-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/gdal-cookbook/actions/workflows/ci.yml)
 
+
 ## Purpose and scope
 
 A practical **GDAL/OGR command-line cookbook** for geospatial data engineering: vector and raster conversion, reprojection, clipping, mosaicking, format inspection, and repeatable batch processing. The examples are aimed at GIS analysts and data engineers building reproducible data pipelines. Synthetic fixtures and CI help verify documented workflows; the integration suite executes all eight GDAL/OGR shell examples in isolated temporary directories and checks representative raster dimensions, band counts, vector feature counts, and non-empty outputs. The Python-binding example remains a separate environment-dependent workflow; check GDAL versions, CRS assumptions, nodata handling, and input/output paths against your data before production use.
+
+### Who this is for
+
+Geospatial developers, GIS analysts, and data engineers who move raster and vector data between formats, projections, and systems. GDAL is the quiet dependency under half the industry; these patterns make its CLI second nature.
 
 ## Status
 
@@ -25,10 +30,6 @@ A practical **GDAL/OGR command-line cookbook** for geospatial data engineering: 
 **What it contributes:** Part of the ZQM Computing geospatial portfolio. This repository provides examples and guidance for the tools and workflows described below; validate each example against your own data, software versions, and operating environment before adopting it. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
-
-## Who this is for
-
-Geospatial developers, GIS analysts, and data engineers who move raster and vector data between formats, projections, and systems. GDAL is the quiet dependency under half the industry; these patterns make its CLI second nature.
 
 ## Prerequisites
 
@@ -51,7 +52,9 @@ chmod +x run.sh
 
 Each shell example generates synthetic data and writes its outputs to that example's `output/` directory. The Python example uses GDAL's Python bindings and NumPy; install compatible bindings before running `python examples/06-python-integration/run.py`.
 
-## Usage
+## Examples / Patterns
+
+### Usage
 
 Each pattern is a self-contained, runnable example. Start from the
 [Quickstart](#quickstart), then open any entry in the [Patterns](#patterns)
@@ -59,7 +62,7 @@ list and run it end to end. Copy the pattern into your own project and
 swap in your data — the patterns are reference implementations, not a
 package to install.
 
-## Patterns
+### Patterns
 
 | # | Example | What it demonstrates |
 |---|---------|----------------------|
@@ -73,7 +76,7 @@ package to install.
 | 08 | `08-gdal-calc` | Raster algebra with multiple aligned inputs, explicit output type, and nodata metadata |
 | 09 | [`09-exhibit-layer-prep`](examples/09-exhibit-layer-prep/README.md) | Rank 1 synthetic vector clip/reprojection to EPSG:2236, with source/date register and limitations |
 
-## Repository layout
+### Repository layout
 
 ```text
 gdal-cookbook/
@@ -94,18 +97,7 @@ gdal-cookbook/
 └── CONTRIBUTING.md
 ```
 
-## Validation
-
-```bash
-python -m pip install pytest ruff
-python -m ruff check examples tests
-python -m ruff format --check examples tests
-python -m pytest -q
-```
-
-The suite checks the exact example inventory, shell syntax, Python syntax, and that examples do not download unpinned external data. CI also enforces Ruff lint and formatting checks across `examples/` and `tests/`. With the required GDAL CLI tools installed, it also executes all eight shell examples against synthetic data and verifies the generated raster/vector artifacts. CI installs `gdal-bin` and runs this integration path. The Python bindings example is syntax-checked only; its runtime requires a Python environment with matching GDAL bindings and NumPy. The shell integration test skips when its GDAL command prerequisites are unavailable.
-
-## Rank 1 environmental GIS exhibit preparation
+### Rank 1 environmental GIS exhibit preparation
 
 [Example 09](examples/09-exhibit-layer-prep/README.md) demonstrates
 repeatable GDAL/OGR clip and CRS transformation for the type of
@@ -120,20 +112,36 @@ jurisdictional determination, Phase I ESA, survey, professional certification
 or permit approval. No client work, real-world NWI/FEMA data or professional
 review is represented.
 
-## Roadmap
+## Validation
 
-- Extend COG validation with independent byte-range and overview-layout checks; see [cog-cookbook](https://github.com/ZQM-Computing/cog-cookbook) for deeper COG patterns
-- ogr2ogr spatial filtering (`-spat`, `-clipsrc`) walkthrough
+### Validation
 
-## Data provenance and licensing
+```bash
+python -m pip install pytest ruff
+python -m ruff check examples tests
+python -m ruff format --check examples tests
+python -m pytest -q
+```
 
-The runnable shell examples generate synthetic inputs and write outputs beneath each example's `output/` directory. The Python-binding example has a separate environment requirement. Synthetic outputs validate documented processing paths, not real-world positional accuracy, source licensing, or suitability for a particular project. Repository code is MIT-licensed; GDAL, its drivers, Python bindings, and user-supplied data retain their own licenses and terms.
+The suite checks the exact example inventory, shell syntax, Python syntax, and that examples do not download unpinned external data. CI also enforces Ruff lint and formatting checks across `examples/` and `tests/`. With the required GDAL CLI tools installed, it also executes all eight shell examples against synthetic data and verifies the generated raster/vector artifacts. CI installs `gdal-bin` and runs this integration path. The Python bindings example is syntax-checked only; its runtime requires a Python environment with matching GDAL bindings and NumPy. The shell integration test skips when its GDAL command prerequisites are unavailable.
+
+### Documentation and validation
+
+For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+
+The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
 
 ## Coordinate reference systems and spatial semantics
 
 Reprojection and coordinate-system behavior are central to these examples. Confirm the source and target CRS, axis order, units, and transformation grids before running a workflow; do not treat a successful command as proof that the chosen CRS is appropriate. Raster NoData and resolution semantics also require review against the input dataset. The examples do not establish survey accuracy or legal boundary meaning.
 
+## Data provenance and licensing
+
+The runnable shell examples generate synthetic inputs and write outputs beneath each example's `output/` directory. The Python-binding example has a separate environment requirement. Synthetic outputs validate documented processing paths, not real-world positional accuracy, source licensing, or suitability for a particular project. Repository code is MIT-licensed; GDAL, its drivers, Python bindings, and user-supplied data retain their own licenses and terms.
+
 ## Performance and operational limits
+
+### Performance and operational limits
 
 The integration suite runs the eight GDAL/OGR shell examples in isolated temporary directories and checks representative output structure. It does not establish performance on large production rasters/vectors, every driver, every GDAL build, or every operating system. The Python-binding example remains environment-dependent. Runtime and memory depend on source size, driver, compression, CRS operation, and hardware.
 
@@ -143,18 +151,12 @@ Run conversion tools only on trusted inputs and inspect commands before executio
 
 ## Relationships
 
+### Relationships
+
 - **Pattern references:** [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), and [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) cover adjacent workflows; they are independently maintained.
 - **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index, not a runtime dependency.
 
-## Maintenance
-
-Maintained by ZQM Computing. The documented GDAL CLI prerequisite is version 3.6 or newer; Python bindings must match the installed GDAL runtime. Current workflow runs are the source of truth for the exact commit and runner environment. Recheck driver behavior and CRS transformations when upgrading GDAL.
-
-## Contributing
-
-See [CONTRIBUTING.md](https://github.com/ZQM-Computing/gdal-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## More from this series
+### More from this series
 
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — PostGIS SQL examples: spatial indexing, joins & KNN, SRID management, vector tiles, data quality, partitioning
 - [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — DuckDB Spatial patterns for analytical geospatial SQL: GeoParquet, spatial joins, KNN, H3 aggregation — no server required
@@ -171,11 +173,20 @@ See [CONTRIBUTING.md](https://github.com/ZQM-Computing/gdal-cookbook/blob/main/C
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for ZQM Computing geospatial cookbooks
 
-## Documentation and validation
+## Maintenance
 
-For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+### Maintenance
 
-The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
+Maintained by ZQM Computing. The documented GDAL CLI prerequisite is version 3.6 or newer; Python bindings must match the installed GDAL runtime. Current workflow runs are the source of truth for the exact commit and runner environment. Recheck driver behavior and CRS transformations when upgrading GDAL.
+
+### Roadmap
+
+- Extend COG validation with independent byte-range and overview-layout checks; see [cog-cookbook](https://github.com/ZQM-Computing/cog-cookbook) for deeper COG patterns
+- ogr2ogr spatial filtering (`-spat`, `-clipsrc`) walkthrough
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/ZQM-Computing/gdal-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
