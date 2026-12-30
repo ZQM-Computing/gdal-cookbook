@@ -45,6 +45,7 @@ The documented Ubuntu package path targets Ubuntu 24.04 or newer, whose system P
 
 ```bash
 # Ubuntu
+sudo apt-get update
 sudo apt-get install gdal-bin python3-gdal python3-numpy
 ```
 
