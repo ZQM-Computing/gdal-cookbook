@@ -12,7 +12,6 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/gdal-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/gdal-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/gdal-cookbook/actions/workflows/ci.yml)
 
-
 ## Purpose and scope
 
 A practical **GDAL/OGR command-line cookbook** for geospatial data engineering: vector and raster conversion, reprojection, clipping, mosaicking, format inspection, and repeatable batch processing. The examples are aimed at GIS analysts and data engineers building reproducible data pipelines. Synthetic fixtures and CI help verify documented workflows; the integration suite executes all eight GDAL/OGR shell examples in isolated temporary directories and checks representative raster dimensions, band counts, vector feature counts, and non-empty outputs. The Python-binding example remains a separate environment-dependent workflow; check GDAL versions, CRS assumptions, nodata handling, and input/output paths against your data before production use.
@@ -121,8 +120,6 @@ review is represented.
 
 ## Validation
 
-### Validation
-
 ```bash
 python -m pip install pytest ruff
 python -m ruff check examples tests
@@ -148,8 +145,6 @@ The runnable shell examples generate synthetic inputs and write outputs beneath 
 
 ## Performance and operational limits
 
-### Performance and operational limits
-
 The integration suite runs the eight GDAL/OGR shell examples in isolated temporary directories and checks representative output structure. It does not establish performance on large production rasters/vectors, every driver, every GDAL build, or every operating system. The Python-binding example remains environment-dependent. Runtime and memory depend on source size, driver, compression, CRS operation, and hardware.
 
 ## Security
@@ -157,8 +152,6 @@ The integration suite runs the eight GDAL/OGR shell examples in isolated tempora
 Run conversion tools only on trusted inputs and inspect commands before execution. Treat archives, remote sources, file paths, and generated outputs as untrusted; use isolated working directories and avoid overwriting source data. Do not commit credentials, private datasets, or sensitive infrastructure information. Report vulnerabilities through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Relationships
-
-### Relationships
 
 - **Pattern references:** [GeoPandas](https://github.com/ZQM-Computing/geopandas-cookbook), [QGIS resources](https://github.com/ZQM-Computing/qgis-resources), and [COG cookbook](https://github.com/ZQM-Computing/cog-cookbook) cover adjacent workflows; they are independently maintained.
 - **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) is a documentation index, not a runtime dependency.
@@ -181,8 +174,6 @@ Run conversion tools only on trusted inputs and inspect commands before executio
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for ZQM Computing geospatial cookbooks
 
 ## Maintenance
-
-### Maintenance
 
 Maintained by ZQM Computing. The documented GDAL CLI prerequisite is version 3.6 or newer; Python bindings must match the installed GDAL runtime. Current workflow runs are the source of truth for the exact commit and runner environment. Recheck driver behavior and CRS transformations when upgrading GDAL.
 
