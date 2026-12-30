@@ -31,6 +31,10 @@ Geospatial developers, GIS analysts, and data engineers who move raster and vect
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - GDAL >= 3.6 with command-line utilities (`gdal-bin`)
