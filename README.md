@@ -38,12 +38,14 @@ See [docs/installation.md](docs/installation.md) for software setup, platform pr
 ## Prerequisites
 
 - GDAL >= 3.6 with command-line utilities (`gdal-bin`)
-- Python 3.11+ with GDAL bindings for the Python example (`python3-gdal`)
+- Python 3.11+ with matching GDAL bindings and NumPy for the Python example (`python3-gdal`, `python3-numpy`)
 - Bash
+
+The documented Ubuntu package path targets Ubuntu 24.04 or newer, whose system Python meets the Python 3.11+ requirement. Keep the distribution GDAL executable, bindings, and NumPy together; do not mix apt bindings with an unrelated pip GDAL wheel.
 
 ```bash
 # Ubuntu
-sudo apt-get install gdal-bin python3-gdal
+sudo apt-get install gdal-bin python3-gdal python3-numpy
 ```
 
 ## Quickstart
@@ -54,7 +56,7 @@ chmod +x run.sh
 ./run.sh
 ```
 
-Each shell example generates synthetic data and writes its outputs to that example's `output/` directory. The Python example uses GDAL's Python bindings and NumPy; install compatible bindings before running `python examples/06-python-integration/run.py`.
+Each shell example generates synthetic data and writes its outputs to that example's `output/` directory. The Python example uses GDAL's Python bindings and NumPy; install compatible bindings before running `python3 examples/06-python-integration/run.py`.
 
 ## Examples / Patterns
 
